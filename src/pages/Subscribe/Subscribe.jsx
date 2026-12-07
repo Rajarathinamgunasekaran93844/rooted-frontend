@@ -14,6 +14,7 @@ function Subscribe() {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionError, setSubmissionError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -22,13 +23,47 @@ function Subscribe() {
       ...previous,
       [name]: value,
     }));
+
+    setFieldErrors((previous) => {
+      if (!previous[name]) return previous;
+      const next = { ...previous };
+      delete next[name];
+      return next;
+    });
+    setSubmissionError("");
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (isSubmitting) return;
-    setIsSubmitting(true);
+
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const emailInput = event.currentTarget.elements.namedItem("email");
+    const nextFieldErrors = {};
+
+    if (!name) {
+      nextFieldErrors.name = "Name is required.";
+    } else if (name.length > 100) {
+      nextFieldErrors.name = "Name must be 100 characters or fewer.";
+    }
+
+    if (!email) {
+      nextFieldErrors.email = "Email address is required.";
+    } else if (
+      email.length > 254 ||
+      !emailInput ||
+      emailInput.validity.typeMismatch ||
+      emailInput.validity.tooLong
+    ) {
+      nextFieldErrors.email = "Enter a valid email address.";
+    }
+
+    setFieldErrors(nextFieldErrors);
     setSubmissionError("");
+    if (Object.keys(nextFieldErrors).length > 0) return;
+
+    setIsSubmitting(true);
 
     try {
       const response = await fetch("/api/subscriptions", {
@@ -47,11 +82,22 @@ function Subscribe() {
       const payload = await response.json().catch(() => ({}));
 
       if (!response.ok) {
+        if (payload.fields && typeof payload.fields === "object") {
+          const serverFieldErrors = Object.fromEntries(
+            ["name", "email"].filter((field) => payload.fields[field])
+              .map((field) => [field, payload.fields[field]]),
+          );
+          if (Object.keys(serverFieldErrors).length > 0) {
+            setFieldErrors(serverFieldErrors);
+            return;
+          }
+        }
         throw new Error(payload.message || "We could not save your subscription. Please try again.");
       }
 
       setSubmitted(true);
       setFormData({ name: "", email: "", interest: "" });
+      setFieldErrors({});
     } catch (error) {
       setSubmissionError(error.message || "We could not save your subscription. Please try again.");
     } finally {
@@ -127,6 +173,7 @@ function Subscribe() {
                 <form
                   className="subscribe-form"
                   onSubmit={handleSubmit}
+                  noValidate
                 >
 
                   {/* NAME */}
@@ -146,8 +193,15 @@ function Subscribe() {
                       value={formData.name}
                       onChange={handleChange}
                       disabled={isSubmitting}
+                      aria-invalid={Boolean(fieldErrors.name)}
+                      aria-describedby={fieldErrors.name ? "name-error" : undefined}
                       required
                     />
+                    {fieldErrors.name && (
+                      <p id="name-error" className="subscribe-field-error" role="alert">
+                        {fieldErrors.name}
+                      </p>
+                    )}
                   </div>
 
 
@@ -168,8 +222,15 @@ function Subscribe() {
                       value={formData.email}
                       onChange={handleChange}
                       disabled={isSubmitting}
+                      aria-invalid={Boolean(fieldErrors.email)}
+                      aria-describedby={fieldErrors.email ? "email-error" : undefined}
                       required
                     />
+                    {fieldErrors.email && (
+                      <p id="email-error" className="subscribe-field-error" role="alert">
+                        {fieldErrors.email}
+                      </p>
+                    )}
                   </div>
 
 
@@ -248,7 +309,7 @@ function Subscribe() {
                    SUCCESS MESSAGE
                 ========================================= */
 
-                <div className="subscribe-success">
+                <div className="subscribe-success" role="status" aria-live="polite">
 
                   <div className="success-mark">
                     ✓
