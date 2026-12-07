@@ -2,22 +2,25 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 const pageTitles = {
-  "/": "Rooted Music Documentary | Stories, Sounds & Cultural Heritage",
-  "/mission": "Mission | ROOTED",
-  "/instruments": "Instruments | ROOTED",
-  "/archives": "Archives | ROOTED",
-  "/research": "Research | ROOTED",
-  "/youtube": "Films | ROOTED",
-  "/deliverables": "Deliverables | ROOTED",
-  "/subscribe": "Subscribe | ROOTED",
+  "/": "ROOTED | Indian Music Documentary & Cultural Heritage",
+  "/mission": "Our Mission: Preserve India's Musical Heritage | ROOTED",
+  "/instruments": "Traditional Indian Musical Instruments & Stories | ROOTED",
+  "/archives": "ROOTED Archive: Indian Music Films, Images & Stories",
+  "/research": "Research on India's Music Traditions & Heritage | ROOTED",
+  "/youtube": "ROOTED Films: Indian Music Documentary & Musicians",
+  "/deliverables": "ROOTED Project Deliverables for Film, Music & Archive",
+  "/subscribe": "Subscribe to ROOTED: Indian Music Heritage Updates",
+  "/not-found": "Page Not Found | ROOTED Indian Music Documentary Archive",
 };
 
-const instrumentNames = {
-  yal: "Yāl Harp",
-  kinnaram: "Kinnaram",
-  panchamuga_vaathiyam: "Panchamuga Vaathiyam",
-  tutari: "Tutari",
-  parai: "Parai",
+const instrumentTitles = {
+  yal: "Yāl: Traditional Indian Instrument Story & Sound | ROOTED",
+  kinnaram: "Kinnaram: Traditional Indian Instrument Story | ROOTED",
+  panchamuga_vaathiyam: "Panchamuga Vaathiyam: Drum & Musical Heritage | ROOTED",
+  tutari: "Tutari: Traditional Brass Instrument & Story | ROOTED",
+  parai: "Parai: Traditional Frame Drum & Musical Heritage | ROOTED",
+  thudi: "Thudi: Traditional Drum & Musical Heritage | ROOTED",
+  nedunthaarai: "Nedunthaarai: Traditional Instrument & Music | ROOTED",
 };
 
 function getTitle(pathname) {
@@ -28,14 +31,10 @@ function getTitle(pathname) {
   const instrumentMatch = pathname.match(/^\/instruments\/([^/]+)$/);
   if (instrumentMatch) {
     const slug = instrumentMatch[1].toLowerCase();
-    const name = instrumentNames[slug];
-    if (name) {
-      return `${name} | ROOTED`;
-    }
-    return "Instrument | ROOTED";
+    return instrumentTitles[slug] || "Instrument Not Found | ROOTED Indian Music Archive";
   }
 
-  return "Page Not Found | ROOTED";
+  return pageTitles["/not-found"];
 }
 
 function RouteEffects() {

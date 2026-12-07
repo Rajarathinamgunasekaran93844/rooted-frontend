@@ -26,6 +26,7 @@ function Subscribe() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    if (isSubmitting) return;
     setIsSubmitting(true);
     setSubmissionError("");
 
@@ -35,7 +36,12 @@ function Subscribe() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          name: formData.name.trim(),
+          email: formData.email.trim().toLowerCase(),
+          interest: formData.interest.trim(),
+        }),
       });
 
       const payload = await response.json().catch(() => ({}));
@@ -215,7 +221,7 @@ function Subscribe() {
                     className="subscribe-button"
                     disabled={isSubmitting}
                   >
-                    {isSubmitting ? "SUBSCRIBING..." : "SUBSCRIBE"}
+                    {isSubmitting ? "Subscribing to Newsletter..." : "Subscribe Newsletter"}
                     <span>→</span>
                   </button>
 

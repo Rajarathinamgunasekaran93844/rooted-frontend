@@ -8,6 +8,7 @@ function Footer() {
 
   return (
     <footer className="footer">
+      <h2 className="footer-heading">Explore ROOTED</h2>
       <div className="footer-container">
 
         {/* Brand */}

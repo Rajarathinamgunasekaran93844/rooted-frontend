@@ -5,6 +5,8 @@ import kinnaramImage from "../../assets/instruments/kinnaram_358_454.jpg";
 import panchamugaImage from "../../assets/instruments/panchamuga_vaathiyam_358_454.jpg";
 import tutariImage from "../../assets/instruments/Tutari_358_454.jpg";
 import paraiImage from "../../assets/instruments/Parai_358_454.jpg";
+import thudiImage from "../../assets/instruments/thudi.png";
+import nedunthaaraiImage from "../../assets/instruments/Nedunthaarai.png";
 
 import "./Instruments.css";
 import Navbar from "../../components/Navbar/Navbar";
@@ -17,6 +19,8 @@ const instrumentImages = {
   panchamuga_vaathiyam: panchamugaImage,
   tutari: tutariImage,
   parai: paraiImage,
+  thudi: thudiImage,
+  nedunthaarai: nedunthaaraiImage,
 };
 
 const fallbackInstruments = [
@@ -55,6 +59,16 @@ const fallbackInstruments = [
     description:
       "One of the oldest drums of India, the Parai is the voice of the people, a symbol of resistance and communal celebration.",
   },
+  {
+    name: "THUDI",
+    slug: "thudi",
+    description: "Explore the Thudi through its sound and cultural history.",
+  },
+  {
+    name: "NEDUNTHAARAI",
+    slug: "nedunthaarai",
+    description: "Explore the Nedunthaarai through its sound and cultural history.",
+  },
 ];
 
 function Instruments() {
@@ -65,7 +79,7 @@ function Instruments() {
   const instruments = Array.isArray(catalogInstruments)
     ? catalogInstruments.map((instrument) => ({
         ...instrument,
-        image: instrumentImages[instrument.slug] || yalImage,
+        image: instrumentImages[instrument.slug] || instrument.image || null,
       }))
     : fallbackInstruments;
 
@@ -93,15 +107,27 @@ function Instruments() {
                 key={instrument.slug}
               >
                 <div className="instrument-image-wrapper">
-                  <img
-                    src={instrument.image}
-                    alt={instrument.name}
-                    className="instrument-image"
-                    width="1114"
-                    height="1412"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  {instrument.image ? (
+                    <img
+                      src={instrument.image}
+                      alt={instrument.name}
+                      className="instrument-image"
+                      width="1114"
+                      height="1412"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <div
+                      className="instrument-image-placeholder"
+                      role="img"
+                      aria-label={`${instrument.name} image coming soon`}
+                    >
+                      <span>ROOTED COLLECTION</span>
+                      <strong>{instrument.name}</strong>
+                      <span>IMAGE COMING SOON</span>
+                    </div>
+                  )}
                 </div>
 
                 <h2>{instrument.name}</h2>

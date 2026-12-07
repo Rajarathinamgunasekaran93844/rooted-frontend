@@ -71,7 +71,7 @@ function Navbar() {
               isActive ? "nav-item active" : "nav-item"
             }
           >
-            HOME
+            Home
           </NavLink>
 
           <NavLink
@@ -80,7 +80,7 @@ function Navbar() {
               isActive ? "nav-item active" : "nav-item"
             }
           >
-            MISSION
+            Mission
           </NavLink>
 
           <NavLink
@@ -89,7 +89,7 @@ function Navbar() {
               isActive ? "nav-item active" : "nav-item"
             }
           >
-            INSTRUMENTS
+            Instruments
           </NavLink>
 
           <NavLink
@@ -98,7 +98,7 @@ function Navbar() {
               isActive ? "nav-item active" : "nav-item"
             }
           >
-            ARCHIVES
+            Archives
           </NavLink>
 
           <NavLink
@@ -107,7 +107,7 @@ function Navbar() {
               isActive ? "nav-item active" : "nav-item"
             }
           >
-            RESEARCH
+            Research
           </NavLink>
 
           <NavLink
@@ -116,7 +116,7 @@ function Navbar() {
               isActive ? "nav-item active" : "nav-item"
             }
           >
-            YOUTUBE
+            Youtube
           </NavLink>
 
           <NavLink
@@ -125,7 +125,7 @@ function Navbar() {
               isActive ? "nav-item active" : "nav-item"
             }
           >
-            DELIVERABLES
+            Deliverables
           </NavLink>
 
           <NavLink
@@ -134,7 +134,7 @@ function Navbar() {
               isActive ? "nav-item active" : "nav-item"
             }
           >
-            SUBSCRIBE
+            Subscribe
           </NavLink>
 
         </div>

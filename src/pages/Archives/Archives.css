@@ -28,22 +28,8 @@
   padding: 180px 8% 100px;
 
   background:
-    radial-gradient(
-      circle at 20% 40%,
-      rgba(104, 46, 20, 0.3),
-      transparent 35%
-    ),
-    radial-gradient(
-      circle at 80% 30%,
-      rgba(91, 37, 20, 0.25),
-      transparent 30%
-    ),
-    linear-gradient(
-      135deg,
-      #080403 0%,
-      #1b0907 50%,
-      #080403 100%
-    );
+    linear-gradient(105deg, rgba(8, 4, 3, 0.86), rgba(18, 8, 6, 0.34) 62%, rgba(8, 4, 3, 0.62)),
+    var(--archives-hero-image) center / cover no-repeat;
 
   overflow: hidden;
 }
@@ -144,6 +130,27 @@
   line-height: 1.5;
 
   color: #d5c8b5;
+}
+
+.archives-hero-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 34px;
+  padding: 15px 21px;
+  border: 1px solid rgba(230, 211, 177, 0.7);
+  color: #f2e8d8;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-decoration: none;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.archives-hero-button:hover {
+  background: #f2e8d8;
+  color: #170906;
 }
 
 
@@ -599,4 +606,216 @@
     bottom: -10px;
   }
 
+}
+
+.archive-films,
+.archive-images {
+  padding: 110px 8%;
+  scroll-margin-top: 24px;
+}
+
+.archive-films {
+  background: #100706;
+}
+
+.archive-images {
+  background: #0b0605;
+}
+
+.archive-media-heading {
+  display: flex;
+  max-width: 1400px;
+  align-items: end;
+  justify-content: space-between;
+  gap: 36px;
+  margin: 0 auto 48px;
+}
+
+.archive-media-heading h2 {
+  color: #f1e7d8;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(38px, 6vw, 72px);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.archive-media-heading p {
+  max-width: 420px;
+  color: #bfb0a0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.archive-video-grid {
+  display: grid;
+  max-width: 1400px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 470px), 1fr));
+  gap: 24px;
+  margin: 0 auto;
+}
+
+.archive-video-card {
+  overflow: hidden;
+  border: 1px solid rgba(222, 205, 180, 0.2);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.archive-video-frame {
+  aspect-ratio: 16 / 9;
+  background: #050303;
+}
+
+.archive-video-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.archive-video-copy {
+  display: grid;
+  gap: 14px;
+  padding: 24px 26px 28px;
+}
+
+.archive-video-copy h3,
+.archive-image-card h3 {
+  color: #f2e7d6;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.archive-video-copy p {
+  color: #b9aa99;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.archive-video-copy > a {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  color: #e2cfac;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.archive-empty-state {
+  max-width: 1400px;
+  margin: 0 auto;
+  color: #bfb0a0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+}
+
+.archive-image-grid {
+  display: grid;
+  max-width: 1400px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  margin: 0 auto;
+}
+
+.archive-image-card {
+  min-width: 0;
+}
+
+.archive-image-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: #21120e;
+}
+
+.archive-image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms ease;
+}
+
+.archive-image-card:hover img {
+  transform: scale(1.035);
+}
+
+.archive-image-index {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  border: 1px solid rgba(242, 231, 214, 0.55);
+  background: rgba(9, 5, 4, 0.7);
+  color: #f2e7d6;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+}
+
+.archive-image-card figcaption {
+  padding: 15px 2px 0;
+}
+
+.archive-image-card figcaption > span {
+  display: block;
+  margin-bottom: 7px;
+  color: #c8aa79;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.archive-image-card h3 {
+  font-size: 21px;
+}
+
+@media (max-width: 1000px) {
+  .archive-image-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .archive-films,
+  .archive-images {
+    padding: 82px 25px;
+  }
+
+  .archive-media-heading {
+    display: grid;
+    gap: 18px;
+    margin-bottom: 32px;
+  }
+
+  .archive-media-heading p {
+    font-size: 16px;
+  }
+
+  .archive-video-copy {
+    padding: 20px;
+  }
+
+  .archive-image-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+
+  .archive-image-card h3 {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  .archive-image-grid {
+    grid-template-columns: 1fr;
+  }
 }

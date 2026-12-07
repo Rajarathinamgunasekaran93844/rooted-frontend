@@ -2,6 +2,14 @@ import { Link } from "react-router-dom";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import useCatalogData from "../../hooks/useCatalogData";
+import archiveHeroImage from "../../assets/background_image.jpg";
+import yalImage from "../../assets/instruments/Yal_358_454.jpg";
+import kinnaramImage from "../../assets/instruments/kinnaram_358_454.jpg";
+import panchamugaImage from "../../assets/instruments/panchamuga_vaathiyam_358_454.jpg";
+import paraiImage from "../../assets/instruments/Parai_358_454.jpg";
+import tutariImage from "../../assets/instruments/Tutari_358_454.jpg";
+import thudiImage from "../../assets/instruments/thudi.png";
+import nedunthaaraiImage from "../../assets/instruments/Nedunthaarai.png";
 
 import "./Archives.css";
 
@@ -59,6 +67,26 @@ const archiveRoutes = {
   "CULTURAL MEMORY": "/mission",
 };
 
+const fallbackVideos = [
+  {
+    id: "lDx_dLqTixQ",
+    title: "ROOTED — THE MUSICAL JOURNEY",
+    description:
+      "A journey into India's traditional musical heritage and the communities keeping these sounds alive.",
+    youtubeId: "lDx_dLqTixQ",
+  },
+];
+
+const archiveImages = [
+  { title: "Yāl", category: "String instrument", image: yalImage, alt: "A carved Yāl harp with curved wooden neck and strings" },
+  { title: "Kinnaram", category: "Bowed instrument", image: kinnaramImage, alt: "Kinnaram instrument portrait from the ROOTED collection" },
+  { title: "Panchamuga Vaathiyam", category: "Five-faced drum", image: panchamugaImage, alt: "Panchamuga Vaathiyam drum in a warm studio setting" },
+  { title: "Parai", category: "Frame drum", image: paraiImage, alt: "Parai frame drum from the ROOTED instrument archive" },
+  { title: "Tutari", category: "Brass instrument", image: tutariImage, alt: "Curved brass Tutari from the ROOTED instrument archive" },
+  { title: "Thudi", category: "Percussion", image: thudiImage, alt: "Thudi instrument image from the ROOTED collection" },
+  { title: "Nedunthaarai", category: "Traditional instrument", image: nedunthaaraiImage, alt: "Nedunthaarai instrument image from the ROOTED collection" },
+];
+
 function Archives() {
   const catalogArchives = useCatalogData(
     "/api/catalog/archives",
@@ -70,6 +98,18 @@ function Archives() {
       ...archive,
       route: archive.route || archiveRoutes[archive.title] || "/research",
     }));
+  const catalogVideos = useCatalogData("/api/catalog/videos", fallbackVideos);
+  const videos = (Array.isArray(catalogVideos) ? catalogVideos : fallbackVideos)
+    .map((video) => {
+      const videoId = String(video.youtubeId || video.id || "").trim();
+      if (!/^[\w-]{11}$/.test(videoId)) return null;
+      return {
+        ...video,
+        id: videoId,
+        url: `https://www.youtube.com/watch?v=${videoId}`,
+      };
+    })
+    .filter(Boolean);
 
   return (
     <div className="archives-page">
@@ -78,8 +118,11 @@ function Archives() {
 
       {/* ================= HERO ================= */}
 
-      <section className="archives-hero">
-        <div className="archives-overlay"></div>
+      <section
+        className="archives-hero"
+        style={{ "--archives-hero-image": `url("${archiveHeroImage}")` }}
+      >
+        <div className="archives-overlay" aria-hidden="true"></div>
 
         <div className="archives-hero-content">
           <span className="archives-eyebrow">
@@ -92,6 +135,9 @@ function Archives() {
             A living repository of sounds, stories, images, instruments,
             and memories from India's endangered musical traditions.
           </p>
+          <a className="archives-hero-button" href="#documentary-films">
+            WATCH THE DOCUMENTARY <span aria-hidden="true">↓</span>
+          </a>
         </div>
       </section>
 
@@ -121,6 +167,74 @@ function Archives() {
             It is a growing space where traditions continue to speak,
             evolve, and find new audiences.
           </p>
+        </div>
+      </section>
+
+      <section className="archive-films" id="documentary-films" aria-labelledby="archive-films-title">
+        <div className="archive-media-heading">
+          <div>
+            <span className="section-label">ROOTED ON FILM</span>
+            <h2 id="archive-films-title">Documentary films</h2>
+          </div>
+          <p>
+            Watch the musicians, instruments, and living traditions documented by ROOTED.
+          </p>
+        </div>
+
+        {videos.length > 0 ? (
+          <div className="archive-video-grid">
+            {videos.map((video, index) => (
+              <article className="archive-video-card" key={video.id}>
+                <div className="archive-video-frame">
+                  <iframe
+                    src={`https://www.youtube-nocookie.com/embed/${video.id}`}
+                    title={video.title}
+                    loading="lazy"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                  />
+                </div>
+                <div className="archive-video-copy">
+                  <span className="archive-number">FILM {String(index + 1).padStart(2, "0")}</span>
+                  <h3>{video.title}</h3>
+                  <p>{video.description}</p>
+                  <a href={video.url} target="_blank" rel="noopener noreferrer">
+                    WATCH ON YOUTUBE <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p className="archive-empty-state">Documentary films will appear here when they are added to the ROOTED catalogue.</p>
+        )}
+      </section>
+
+      <section className="archive-images" id="archive-images" aria-labelledby="archive-images-title">
+        <div className="archive-media-heading">
+          <div>
+            <span className="section-label">IMAGE ARCHIVE</span>
+            <h2 id="archive-images-title">Instruments in focus</h2>
+          </div>
+          <p>
+            Portraits from the ROOTED instrument collection, bringing each form and material into view.
+          </p>
+        </div>
+
+        <div className="archive-image-grid">
+          {archiveImages.map((item, index) => (
+            <figure className="archive-image-card" key={item.title}>
+              <div className="archive-image-frame">
+                <img src={item.image} alt={item.alt} loading="lazy" />
+                <span className="archive-image-index">{String(index + 1).padStart(2, "0")}</span>
+              </div>
+              <figcaption>
+                <span>{item.category}</span>
+                <h3>{item.title}</h3>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 
@@ -180,8 +294,8 @@ function Archives() {
             practice, and community.
           </p>
 
-          <a className="featured-button" href="#archive-collections">
-            ENTER THE ARCHIVE
+          <a className="featured-button" href="#documentary-films">
+            WATCH THE FILMS
           </a>
         </div>
 

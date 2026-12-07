@@ -167,6 +167,32 @@
   object-fit: cover;
 }
 
+.instrument-main-image-placeholder {
+  display: flex;
+  min-height: 360px;
+  aspect-ratio: 1114 / 1412;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 30px;
+  background:
+    radial-gradient(circle at center, rgba(114, 54, 35, 0.42), transparent 65%),
+    linear-gradient(145deg, #6a3930, #321c18 70%);
+  color: #f1e6d2;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+.instrument-main-image-placeholder strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(22px, 2vw, 34px);
+  font-weight: 500;
+  letter-spacing: 3px;
+}
+
 
 /* =========================================
    INFORMATION
@@ -207,6 +233,32 @@
   font-size: 12px;
 }
 
+.instrument-sound-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.instrument-sound-option {
+  padding: 10px 17px;
+  border: 1px solid rgba(100, 49, 45, 0.55);
+  border-radius: 24px;
+  background: rgba(245, 240, 220, 0.6);
+  color: #64312d;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.instrument-sound-option:hover,
+.instrument-sound-option.is-selected {
+  background: #64312d;
+  color: #fffaf0;
+}
+
 
 /* =========================================
    BUTTON
@@ -219,7 +271,7 @@
 
   justify-content: center;
 
-  margin-top: 30px;
+  margin-top: 0;
 
   padding: 15px 30px;
 
@@ -246,6 +298,278 @@
     background 0.3s ease;
 }
 
+.instrument-audio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.instrument-download-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 24px;
+  border: 1px solid rgba(100, 49, 45, 0.6);
+  border-radius: 40px;
+  color: #4a2a23;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-decoration: none;
+  cursor: pointer;
+  background: #f5f0dc;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.instrument-download-button:hover {
+  transform: translateY(-3px);
+  background: #fff;
+  box-shadow: 0 10px 22px rgba(70, 40, 25, 0.18);
+}
+
+.instrument-download-button.is-unavailable {
+  background: rgba(245, 240, 220, 0.4);
+  color: rgba(74, 42, 35, 0.6);
+  cursor: not-allowed;
+}
+
+.instrument-download-button.is-unavailable:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.music-purchase-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 24px;
+  background: rgba(28, 23, 20, 0.72);
+  backdrop-filter: blur(5px);
+}
+
+.music-purchase-dialog {
+  position: relative;
+  width: min(100%, 520px);
+  max-height: min(90vh, 760px);
+  overflow-y: auto;
+  padding: 42px;
+  border: 1px solid rgba(100, 49, 45, 0.2);
+  border-radius: 8px;
+  background: #f7f1e2;
+  color: #432822;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
+}
+
+.music-purchase-close {
+  position: absolute;
+  top: 13px;
+  right: 15px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #64312d;
+  cursor: pointer;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.music-purchase-close:hover {
+  background: rgba(100, 49, 45, 0.08);
+}
+
+.music-purchase-eyebrow {
+  margin: 0 0 10px;
+  color: #956b3d;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.music-purchase-dialog h2 {
+  margin: 0 35px 24px 0;
+  color: #432822;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(27px, 5vw, 36px);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.music-purchase-track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 17px 0;
+  border-top: 1px solid rgba(100, 49, 45, 0.2);
+  border-bottom: 1px solid rgba(100, 49, 45, 0.2);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+}
+
+.music-purchase-track span {
+  flex: 0 0 auto;
+  color: #64312d;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.music-purchase-form {
+  display: grid;
+  gap: 11px;
+}
+
+.music-purchase-form label {
+  color: #432822;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.music-purchase-form input {
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid rgba(100, 49, 45, 0.38);
+  border-radius: 4px;
+  background: #fffdf7;
+  color: #2b211d;
+  font: inherit;
+}
+
+.music-purchase-form input:focus-visible,
+.music-purchase-submit:focus-visible,
+.music-purchase-close:focus-visible {
+  outline: 2px solid #956b3d;
+  outline-offset: 3px;
+}
+
+.music-purchase-privacy,
+.music-purchase-note,
+.music-purchase-status,
+.music-purchase-error {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.music-purchase-privacy {
+  margin: 2px 0 7px;
+  color: #6f5a4f;
+}
+
+.music-purchase-note {
+  margin: 22px 0 0;
+  color: #826f62;
+}
+
+.music-purchase-status {
+  margin: 0 0 15px;
+  color: #5b4b35;
+}
+
+.music-purchase-error {
+  margin: 14px 0 0;
+  color: #a13227;
+}
+
+.music-purchase-submit {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 20px;
+  border: 1px solid #64312d;
+  border-radius: 40px;
+  background: #64312d;
+  color: #fff8e8;
+  cursor: pointer;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.music-purchase-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #4b2421;
+}
+
+.music-purchase-submit:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.music-purchase-success,
+.music-purchase-pending {
+  display: grid;
+  gap: 10px;
+}
+
+.music-demo-panel {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0;
+  padding: 16px;
+  border: 1px dashed rgba(100, 49, 45, 0.5);
+  border-radius: 8px;
+  background: rgba(255, 253, 247, 0.72);
+}
+
+.music-demo-label {
+  margin: 0;
+  color: #64312d;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.music-demo-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.music-demo-secondary {
+  border-color: rgba(100, 49, 45, 0.5);
+  background: transparent;
+  color: #64312d;
+}
+
+.music-demo-secondary:hover:not(:disabled) {
+  background: rgba(100, 49, 45, 0.08);
+}
+
+.music-demo-result {
+  margin: 0 0 4px;
+  color: #2d6844;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.music-demo-failure {
+  color: #a13227;
+}
+
+@media (max-width: 420px) {
+  .music-demo-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
 
 .instrument-action-button:hover {
   background: #ffffff;
@@ -254,6 +578,14 @@
 
   box-shadow:
     0 10px 22px rgba(70, 40, 25, 0.18);
+}
+
+.instrument-audio-status {
+  margin-top: 12px;
+  color: #64312d;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 
@@ -393,6 +725,22 @@
 
   .instrument-action-button {
     width: 100%;
+  }
+
+  .instrument-download-button {
+    width: 100%;
+  }
+
+  .music-purchase-overlay {
+    align-items: end;
+    padding: 12px;
+  }
+
+  .music-purchase-dialog {
+    width: 100%;
+    max-height: 90vh;
+    padding: 34px 24px 26px;
+    border-radius: 8px 8px 4px 4px;
   }
 
 

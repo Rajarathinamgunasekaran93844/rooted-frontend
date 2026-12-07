@@ -136,9 +136,9 @@ function Research() {
 
             <div className="research-section-heading">
 
-              <span>
+              <h2>
                 AREAS OF STUDY
-              </span>
+              </h2>
 
               <div></div>
 
