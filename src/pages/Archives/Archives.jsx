@@ -276,7 +276,7 @@ function Archives() {
 
       {/* ================= FEATURED SECTION ================= */}
 
-      <section className="featured-archive">
+      {/* <section className="featured-archive">
         <div className="featured-archive-content">
           <span className="section-label">
             FEATURED COLLECTION
@@ -302,7 +302,7 @@ function Archives() {
         <div className="featured-archive-number">
           2026
         </div>
-      </section>
+      </section> */}
       </main>
       <Footer />
     </div>

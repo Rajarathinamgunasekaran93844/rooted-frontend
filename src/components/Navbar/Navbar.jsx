@@ -89,7 +89,7 @@ function Navbar() {
               isActive ? "nav-item active" : "nav-item"
             }
           >
-            Instruments
+            Instrument Sound Samples
           </NavLink>
 
           <NavLink
