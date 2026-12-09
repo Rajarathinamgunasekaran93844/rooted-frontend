@@ -22,14 +22,6 @@
   },
   "rewrites": [
     {
-      "source": "/api/health",
-      "destination": "https://rooted-backend-m9hc.onrender.com/api/health"
-    },
-    {
-      "source": "/api/catalog/:path*",
-      "destination": "https://rooted-backend-m9hc.onrender.com/api/catalog/:path*"
-    },
-    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
