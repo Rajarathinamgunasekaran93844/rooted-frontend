@@ -13,6 +13,18 @@ const pageTitles = {
   "/not-found": "Page Not Found | ROOTED Indian Music Documentary Archive",
 };
 
+const pageDescriptions = {
+  "/": "Discover ROOTED, a documentary preserving India's musical traditions through film, field recordings, and cultural memory.",
+  "/mission": "Learn how ROOTED documents and preserves India's endangered musical traditions with the communities who carry them.",
+  "/instruments": "Explore traditional Indian musical instruments, their histories, and the sounds preserved by ROOTED.",
+  "/archives": "Explore ROOTED's archive of documentary films, instrument photographs, recordings, and cultural histories.",
+  "/research": "Read about ROOTED's field documentation and research into India's musical traditions and cultural heritage.",
+  "/youtube": "Watch ROOTED documentary films about India's traditional musicians, instruments, and musical communities.",
+  "/deliverables": "Explore ROOTED project deliverables for documentary film, traditional music, and cultural archives.",
+  "/subscribe": "Join the ROOTED community for updates on documentary films, field recordings, instruments, and archives.",
+  "/not-found": "The ROOTED page you requested could not be found. Return to the archive to continue exploring.",
+};
+
 const instrumentTitles = {
   yal: "Yāl: Traditional Indian Instrument Story & Sound | ROOTED",
   kinnaram: "Kinnaram: Traditional Indian Instrument Story | ROOTED",
@@ -37,12 +49,56 @@ function getTitle(pathname) {
   return pageTitles["/not-found"];
 }
 
+function getDescription(pathname) {
+  if (pageDescriptions[pathname]) return pageDescriptions[pathname];
+
+  const instrumentMatch = pathname.match(/^\/instruments\/([^/]+)$/);
+  if (instrumentMatch) {
+    const name = instrumentMatch[1].replaceAll("_", " ");
+    return `Explore the ${name} instrument, its sound, history, and cultural story in the ROOTED archive.`;
+  }
+
+  return pageDescriptions["/not-found"];
+}
+
+function setMetaContent(selector, attribute, key, content) {
+  let element = document.head.querySelector(selector);
+  if (!element) {
+    element = document.createElement("meta");
+    element.setAttribute(attribute, key);
+    document.head.appendChild(element);
+  }
+  element.setAttribute("content", content);
+}
+
 function RouteEffects() {
   const { pathname } = useLocation();
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-    document.title = getTitle(pathname);
+    const title = getTitle(pathname);
+    const description = getDescription(pathname);
+    const canonicalUrl = new URL(pathname, "https://www.soundsrooted.com").href;
+    const isProductionHost = ["soundsrooted.com", "www.soundsrooted.com"].includes(
+      window.location.hostname,
+    );
+
+    document.title = title;
+    setMetaContent('meta[name="description"]', "name", "description", description);
+    setMetaContent('meta[name="robots"]', "name", "robots", isProductionHost ? "index,follow" : "noindex,nofollow");
+    setMetaContent('meta[property="og:type"]', "property", "og:type", "website");
+    setMetaContent('meta[property="og:site_name"]', "property", "og:site_name", "ROOTED");
+    setMetaContent('meta[property="og:title"]', "property", "og:title", title);
+    setMetaContent('meta[property="og:description"]', "property", "og:description", description);
+    setMetaContent('meta[property="og:url"]', "property", "og:url", canonicalUrl);
+
+    let canonical = document.head.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+    canonical.href = canonicalUrl;
   }, [pathname]);
 
   return null;

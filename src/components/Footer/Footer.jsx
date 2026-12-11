@@ -1,5 +1,11 @@
 import { Link } from "react-router-dom";
 import rootedLogo from "../../assets/rooted_logo_optimized.png";
+import {
+  FaInstagram,
+  FaYoutube,
+  FaFacebookF,
+  // FaLinkedinIn,
+} from "react-icons/fa";
 
 import "./Footer.css";
 
@@ -21,6 +27,43 @@ function Footer() {
             Preserving India's endangered musical traditions through film,
             sound, and cultural memory.
           </p>
+           <div className="footer-socials">
+            <a
+              href="https://www.instagram.com/rooted_music?dmpr=cGRscmVkNmxpOW1h"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+            >
+              <FaInstagram />
+            </a>
+
+            <a
+              href="https://www.youtube.com/@RootedMusicResearch"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="YouTube"
+            >
+              <FaYoutube />
+            </a>
+
+            <a
+              href="https://www.facebook.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+            >
+              <FaFacebookF />
+            </a>
+
+            {/* <a
+              href="https://www.linkedin.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+            >
+              <FaLinkedinIn />
+            </a> */}
+          </div>
         </div>
 
         {/* Navigation */}

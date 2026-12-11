@@ -5,11 +5,36 @@ import useCatalogData from "../../hooks/useCatalogData";
 
 const fallbackVideos = [
   {
-    id: "lDx_dLqTixQ",
-    url: "https://www.youtube.com/watch?v=lDx_dLqTixQ",
-    title: "ROOTED — THE MUSICAL JOURNEY",
+    id: "BD0N73WOPFM",
+    url: "https://www.youtube.com/watch?v=BD0N73WOPFM",
+    title: "Researching Ancient Indian Instruments",
     description:
       "A journey into India's traditional musical heritage and the communities keeping these sounds alive.",
+  },{
+    id: "XrBfTyQHTGY",
+    title: "Vlog 2- We Saw 2,800 Year Old Musical Engravings!",
+    description:
+      "We Saw 2,800 Year Old Musical Engravings!",
+    youtubeId: "XrBfTyQHTGY",
+  },{
+    id: "FAikjBnUzNs",
+    title: "Vlog 3- Flying to Sri Lanka in Search of A Yāzh Player",
+    description:
+      "Flying to Sri Lanka in Search of A Yāzh Player",
+    youtubeId: "FAikjBnUzNs",
+  },{
+    id: "cO3AdcGKR2w",
+    title: "Vlog 4- This instrument is EVERYWHERE and no one can play it",
+    description:
+      "This instrument is EVERYWHERE and no one can play it",
+    youtubeId: "cO3AdcGKR2w",
+  },
+  {
+    id: "AhM6mutMEJA",
+    title: "Vlog 5- Exploring the Parai Drum",
+    description:
+      "Exploring the Parai Drum",
+    youtubeId: "AhM6mutMEJA",
   },
 ];
 
@@ -44,7 +69,7 @@ function YouTube() {
             instruments and sounds that deserve to be remembered.
           </p>
           <a
-            href="https://www.youtube.com/c/Hithamusic"
+            href="https://www.youtube.com/@RootedMusicResearch"
             target="_blank"
             rel="noopener noreferrer"
             className="youtube-channel-button"
@@ -75,7 +100,7 @@ function YouTube() {
             <h2>Featured Film</h2>
           </div>
           <a
-            href="https://www.youtube.com/c/Hithamusic"
+            href="https://www.youtube.com/@RootedMusicResearch"
             target="_blank"
             rel="noopener noreferrer"
             className="youtube-view-channel"
@@ -125,7 +150,7 @@ function YouTube() {
             More stories. <br /> More sounds. <br /> More to remember.
           </h2>
           <a
-            href="https://www.youtube.com/c/Hithamusic"
+            href="https://www.youtube.com/@RootedMusicResearch"
             target="_blank"
             rel="noopener noreferrer"
             className="youtube-cta-button"

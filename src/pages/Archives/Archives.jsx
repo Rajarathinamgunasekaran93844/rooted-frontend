@@ -1,15 +1,11 @@
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
+import ArchiveImageLightbox from "../../components/ArchiveImageLightbox/ArchiveImageLightbox";
 import useCatalogData from "../../hooks/useCatalogData";
 import archiveHeroImage from "../../assets/background_image.jpg";
-import yalImage from "../../assets/instruments/Yal_358_454.jpg";
-import kinnaramImage from "../../assets/instruments/kinnaram_358_454.jpg";
-import panchamugaImage from "../../assets/instruments/panchamuga_vaathiyam_358_454.jpg";
-import paraiImage from "../../assets/instruments/Parai_358_454.jpg";
-import tutariImage from "../../assets/instruments/Tutari_358_454.jpg";
-import thudiImage from "../../assets/instruments/thudi.png";
-import nedunthaaraiImage from "../../assets/instruments/Nedunthaarai.png";
+import { archiveImageCollections } from "../../data/archiveImageCollections";
 
 import "./Archives.css";
 
@@ -69,25 +65,69 @@ const archiveRoutes = {
 
 const fallbackVideos = [
   {
-    id: "lDx_dLqTixQ",
-    title: "ROOTED — THE MUSICAL JOURNEY",
+    id: "BD0N73WOPFM",
+    title: "Vlog 1- Researching Ancient Indian Instruments",
     description:
-      "A journey into India's traditional musical heritage and the communities keeping these sounds alive.",
-    youtubeId: "lDx_dLqTixQ",
+      "Researching Ancient Indian Instruments",
+    youtubeId: "BD0N73WOPFM",
+  },{
+    id: "XrBfTyQHTGY",
+    title: "Vlog 2- We Saw 2,800 Year Old Musical Engravings!",
+    description:
+      "We Saw 2,800 Year Old Musical Engravings!",
+    youtubeId: "XrBfTyQHTGY",
+  },{
+    id: "FAikjBnUzNs",
+    title: "Vlog 3- Flying to Sri Lanka in Search of A Yāzh Player",
+    description:
+      "Flying to Sri Lanka in Search of A Yāzh Player",
+    youtubeId: "FAikjBnUzNs",
+  },{
+    id: "cO3AdcGKR2w",
+    title: "Vlog 4- This instrument is EVERYWHERE and no one can play it",
+    description:
+      "This instrument is EVERYWHERE and no one can play it",
+    youtubeId: "cO3AdcGKR2w",
+  },
+  {
+    id: "AhM6mutMEJA",
+    title: "Vlog 5- Exploring the Parai Drum",
+    description:
+      "Exploring the Parai Drum",
+    youtubeId: "AhM6mutMEJA",
   },
 ];
 
-const archiveImages = [
-  { title: "Yāl", category: "String instrument", image: yalImage, alt: "A carved Yāl harp with curved wooden neck and strings" },
-  { title: "Kinnaram", category: "Bowed instrument", image: kinnaramImage, alt: "Kinnaram instrument portrait from the ROOTED collection" },
-  { title: "Panchamuga Vaathiyam", category: "Five-faced drum", image: panchamugaImage, alt: "Panchamuga Vaathiyam drum in a warm studio setting" },
-  { title: "Parai", category: "Frame drum", image: paraiImage, alt: "Parai frame drum from the ROOTED instrument archive" },
-  { title: "Tutari", category: "Brass instrument", image: tutariImage, alt: "Curved brass Tutari from the ROOTED instrument archive" },
-  { title: "Thudi", category: "Percussion", image: thudiImage, alt: "Thudi instrument image from the ROOTED collection" },
-  { title: "Nedunthaarai", category: "Traditional instrument", image: nedunthaaraiImage, alt: "Nedunthaarai instrument image from the ROOTED collection" },
-];
-
 function Archives() {
+  const [selectedImageCollectionId, setSelectedImageCollectionId] = useState(null);
+  const [lightboxImageIndex, setLightboxImageIndex] = useState(null);
+  const archiveImageSectionRef = useRef(null);
+
+  const selectedImageCollection = archiveImageCollections.find(
+    (collection) => collection.id === selectedImageCollectionId,
+  );
+
+  const scrollToImageArchive = () => {
+    window.requestAnimationFrame(() => {
+      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth";
+      archiveImageSectionRef.current?.scrollIntoView({ behavior, block: "start" });
+    });
+  };
+
+  const openImageCollection = (collectionId) => {
+    setSelectedImageCollectionId(collectionId);
+    setLightboxImageIndex(null);
+    scrollToImageArchive();
+  };
+
+  const returnToImageArchive = () => {
+    setSelectedImageCollectionId(null);
+    setLightboxImageIndex(null);
+    scrollToImageArchive();
+  };
+
   const catalogArchives = useCatalogData(
     "/api/catalog/archives",
     fallbackArchives,
@@ -211,31 +251,105 @@ function Archives() {
         )}
       </section>
 
-      <section className="archive-images" id="archive-images" aria-labelledby="archive-images-title">
+      <section
+        className="archive-images"
+        id="archive-images"
+        aria-labelledby="archive-images-title"
+        ref={archiveImageSectionRef}
+      >
         <div className="archive-media-heading">
           <div>
-            <span className="section-label">IMAGE ARCHIVE</span>
-            <h2 id="archive-images-title">Instruments in focus</h2>
+            <span className="section-label">
+              {selectedImageCollection ? "IMAGE ARCHIVE COLLECTION" : "IMAGE ARCHIVE"}
+            </span>
+            <h2 id="archive-images-title">
+              {selectedImageCollection ? selectedImageCollection.name : "Instruments in focus"}
+            </h2>
           </div>
-          <p>
-            Portraits from the ROOTED instrument collection, bringing each form and material into view.
-          </p>
+          {selectedImageCollection ? (
+            <button
+              type="button"
+              className="archive-gallery-back"
+              onClick={returnToImageArchive}
+            >
+              <span aria-hidden="true">←</span>
+              Back to Image Archive
+            </button>
+          ) : (
+            <p>
+              Portraits from the ROOTED instrument collection, bringing each form and material into view.
+            </p>
+          )}
         </div>
 
-        <div className="archive-image-grid">
-          {archiveImages.map((item, index) => (
-            <figure className="archive-image-card" key={item.title}>
-              <div className="archive-image-frame">
-                <img src={item.image} alt={item.alt} loading="lazy" />
-                <span className="archive-image-index">{String(index + 1).padStart(2, "0")}</span>
-              </div>
-              <figcaption>
-                <span>{item.category}</span>
-                <h3>{item.title}</h3>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        {selectedImageCollection ? (
+          selectedImageCollection.images.length > 0 ? (
+            <div className="archive-image-gallery-grid">
+              {selectedImageCollection.images.map((image, index) => (
+                <figure className="archive-gallery-card" key={`${selectedImageCollection.id}-${image.src}`}>
+                  <button
+                    type="button"
+                    className="archive-gallery-image-trigger"
+                    onClick={() => setLightboxImageIndex(index)}
+                    aria-label={`View ${selectedImageCollection.name} image ${index + 1} full size`}
+                  >
+                    <img src={image.src} alt={image.alt} loading="lazy" />
+                    <span className="archive-gallery-view-hint">
+                      VIEW FULL IMAGE <span aria-hidden="true">↗</span>
+                    </span>
+                  </button>
+                  <figcaption>
+                    <span>{selectedImageCollection.category}</span>
+                    <p>{image.alt}</p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          ) : (
+            <p className="archive-image-empty-state">No images available yet.</p>
+          )
+        ) : (
+          <div className="archive-image-grid">
+            {archiveImageCollections.map((collection, index) => {
+              const coverImage = collection.images[0];
+
+              return (
+                <figure className="archive-image-card" key={collection.id}>
+                  <div className="archive-image-frame">
+                    {coverImage ? (
+                      <img src={coverImage.src} alt="" aria-hidden="true" loading="lazy" />
+                    ) : (
+                      <span className="archive-image-card-empty">No images available yet</span>
+                    )}
+                    <span className="archive-image-index" aria-hidden="true">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <figcaption>
+                    <span>{collection.category}</span>
+                    <h3>{collection.name}</h3>
+                  </figcaption>
+                  <button
+                    type="button"
+                    className="archive-image-category-trigger"
+                    onClick={() => openImageCollection(collection.id)}
+                    aria-label={`Open ${collection.name} image gallery`}
+                  />
+                </figure>
+              );
+            })}
+          </div>
+        )}
+
+        {selectedImageCollection && lightboxImageIndex !== null && (
+          <ArchiveImageLightbox
+            images={selectedImageCollection.images}
+            title={selectedImageCollection.name}
+            activeIndex={lightboxImageIndex}
+            onClose={() => setLightboxImageIndex(null)}
+            onNavigate={setLightboxImageIndex}
+          />
+        )}
       </section>
 
       {/* ================= ARCHIVE GRID ================= */}

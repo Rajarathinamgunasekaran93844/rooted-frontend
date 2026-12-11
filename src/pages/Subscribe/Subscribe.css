@@ -305,6 +305,8 @@
 .subscribe-label {
   display: block;
 
+  margin-top: 0;
+
   margin-bottom: 30px;
 
   color: #b87554;
@@ -1216,4 +1218,39 @@
 .subscribe-button:disabled {
   cursor: wait;
   opacity: 0.7;
+}
+
+.subscribe-community-button {
+  width: min(100%, 282px);
+  min-height: 58px;
+  margin: 34px 0 0 5px;
+  padding: 14px 24px;
+  border: 1px solid #b87554;
+  border-radius: 0;
+  background: transparent;
+  color: #f8efd9;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.subscribe-community-button:hover:not(:disabled) {
+  background: #a45b3e;
+  color: #fff8dc;
+  transform: translateY(-2px);
+}
+
+.subscribe-community-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+@media (max-width: 700px) {
+  .subscribe-community-button {
+    margin-left: 0;
+  }
 }

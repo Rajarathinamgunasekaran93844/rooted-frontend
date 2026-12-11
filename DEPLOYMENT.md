@@ -2,29 +2,30 @@
 
 ## Current baseline and branch state
 
-The latest public Vercel production deployment recorded by GitHub is frontend commit
-`45c32af` (`Add inline newsletter form validation`, Dec 7, 2026). The local
-`production` branch is pinned to that commit. A `testing` branch has been created
-from the same baseline. The existing uncommitted Navbar and Archives edits were
-preserved in the testing worktree and are not included in a commit by this setup.
+Vercel's current Production deployment is frontend commit `45c32af`
+(`Add inline newsletter form validation`) from branch `main`. The testing branch
+is separate. Testing changes are developed and deployed independently from
+branch `testing`.
 
-The Vercel dashboard requires account sign-in, so its current Production Branch,
-domain assignments, and environment-variable scopes have not been changed or
-independently read. The verified public deployment for `45c32af` is labeled
-Production by Vercel's GitHub deployment status. Keep the currently live domain
-mapping in place until Vercel's project settings are reviewed.
+Vercel's dashboard confirms `www.soundsrooted.com` is assigned to Production,
+`soundsrooted.com` redirects to it, and `rooted-frontend-iota.vercel.app` is
+assigned to Preview branch `testing`. The project Production Branch remains
+`main` while production is approval-gated. Pushing a validated commit to
+`testing` triggers the Preview deployment. The test domain's `/api/health`
+proxy reports the test database connected.
 
-## Target environment mapping
+## Current environment mapping
 
 | Environment | Git branch | Vercel environment | Domain | Backend |
 | --- | --- | --- | --- | --- |
-| Testing | `testing` | Preview, branch-scoped | `rooted-frontend-iota.vercel.app` | Dedicated testing Render service and Neon test database |
-| Production | `production` | Production | `www.soundsrooted.com` | Existing production Render service and production database |
+| Testing | `testing` | Preview, branch-scoped | `rooted-frontend-iota.vercel.app` | `rooted-backend-testing` and its dedicated Neon test database |
+| Production | `main` (current Vercel setting) | Production | `www.soundsrooted.com` | Existing `rooted-backend` service and production database |
 
-The `production` branch is currently a local baseline only. The backend's live
-Render commit and Vercel account settings must be verified before changing any
-production branch or deployment setting. Do not merge `testing` into
-`production` until the client has explicitly approved the exact tested commit.
+The hosted testing and Production domain assignments were verified in Vercel.
+Frontend and backend GitHub `production` branches exist, but the hosted
+Production Branch setting remains `main`. Do not change it or deploy a release
+until the client approves the exact tested commits and separately authorizes
+production execution.
 
 ## Frontend API configuration
 
@@ -50,33 +51,32 @@ back to production.
 
 For local frontend work, Vite proxies `/api` to `http://localhost:8080`; no
 frontend API URL is needed. Backend local secrets belong in the ignored backend
-`.env` file. See the backend README for the environment-specific values.
+`.env.testing` file and must use test-only credentials. See the backend README
+for the environment-specific values.
 
-## Vercel settings to apply after sign-in
+## Verified Vercel settings and remaining work
 
 1. Confirm the project is connected to
    `Rajarathinamgunasekaran93844/rooted-frontend`, with Root Directory set to
    the repository root (`.`), build command `npm run build`, and output
    directory `dist`.
-2. Confirm the current Production Branch and existing domain assignments. Preserve
-   `www.soundsrooted.com` on the existing production deployment while settings
-   are reviewed.
-3. Set Production Branch to `production` only after the production baseline is
-   confirmed in Vercel and Render. Keep production deployments gated on reviewed
-   merges to that branch.
-4. Assign `rooted-frontend-iota.vercel.app` to Preview branch `testing` in
-   Settings → Domains. Leave `www.soundsrooted.com` on Production. Do not change
-   DNS records.
-5. Add the Preview branch-scoped `ROOTED_BACKEND_URL` and
-   `ROOTED_API_PROXY_TOKEN` for `testing`; verify the Production-scoped values
-   point only to the existing production service. Never copy production database
-   credentials or production Razorpay secrets into Preview.
-6. Configure the `production` branch rule to require a reviewed pull request and
-   successful frontend build checks. Disable automatic merging/deployment of
-   testing changes into production.
+2. Verified domain assignment: `rooted-frontend-iota.vercel.app` targets Preview
+   branch `testing`; `www.soundsrooted.com` remains on Production, and the apex
+   `soundsrooted.com` redirects to `www`.
+3. Vercel Preview branch `testing` has `ROOTED_BACKEND_URL` set to
+   `https://rooted-backend-testing.onrender.com` and a separate secret
+   `ROOTED_API_PROXY_TOKEN`. Its Ready deployment uses these variables.
+4. The Production Branch setting remains `main`, and its backend variables and
+   credentials were not changed. Do not move it to `production` or deploy
+   production while client approval and release authorization are pending.
+5. Push reviewed frontend changes to `origin/testing` to update the Preview
+   deployment; verify the resulting deployment and test API health before client
+   review.
+6. Confirm that the `production` branch rule requires a reviewed pull request and
+   successful build checks; this dashboard setting has not been verified.
 
-Vercel supports assigning a domain to a specific Preview Git branch. The exact
-account configuration still requires review in the project dashboard.
+Vercel supports assigning a domain to a specific Preview Git branch. The domain
+assignment above was verified in the project dashboard.
 
 ## CI, release, and rollback
 
@@ -95,6 +95,27 @@ account configuration still requires review in the project dashboard.
   `production` after identifying the cause. For backend incidents, use Render's
   previous successful deploy rollback and restore the database from the latest
   verified production restore point if a schema/data change requires it.
+
+### Client approval and release record
+
+The exact message `CLIENT APPROVED – PROCEED TO PRODUCTION` starts production
+release preparation. It does not permit an immediate merge or deployment. First
+verify the approved frontend and backend testing commit IDs, re-run the required
+checks, review database compatibility, and prepare a rollback plan. Present the
+release summary and wait for separate explicit authorization before executing
+any production merge or deployment. Messages such as “looks good”, “done”, or
+“continue” are not production authorization.
+
+Record each release with these fields:
+
+- Date and repository
+- Branch and commit ID
+- Modified files, features, and bug fixes
+- Local build and test results
+- Testing deployment status and URL
+- Client approval status
+- Production authorization and deployment status
+- Remaining issues and rollback reference
 
 ## Commands
 

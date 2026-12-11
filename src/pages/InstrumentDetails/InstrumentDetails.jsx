@@ -12,7 +12,7 @@ import panchamugaImage from "../../assets/instruments/panchamuga_vaathiyam_358_4
 import tutariImage from "../../assets/instruments/Tutari_358_454.jpg";
 import paraiImage from "../../assets/instruments/Parai_358_454.jpg";
 import thudiImage from "../../assets/instruments/thudi.png"
-import nedunthaaraiImage from "../../assets/instruments/Nedunthaarai.png"
+import nedunthaaraiImage from "../../assets/instruments/Nedunthaarai.png";
 
 const instruments = {
   yal: {
@@ -122,7 +122,7 @@ const instruments = {
   nedunthaarai: {
     title: "THE NEDUNTHAARAI",
     subtitle: "A TRADITIONAL MUSICAL INSTRUMENT",
-        image:nedunthaaraiImage,
+    image: nedunthaaraiImage,
     button: "LISTEN TO NEDUNTHAARAI",
     details: [
       "Explore the sound of the Nedunthaarai.",
@@ -139,7 +139,7 @@ const instrumentImages = {
   tutari: tutariImage,
   parai: paraiImage,
   thudi:thudiImage,
-  nedunthaarai:nedunthaaraiImage,
+  nedunthaarai: nedunthaaraiImage,
 };
 
 const instrumentSoundCounts = {

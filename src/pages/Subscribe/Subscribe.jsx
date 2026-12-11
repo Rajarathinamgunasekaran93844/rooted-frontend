@@ -11,8 +11,9 @@ function Subscribe() {
     interest: "",
   });
 
-  const [submitted, setSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submittedType, setSubmittedType] = useState("");
+  const [submittingType, setSubmittingType] = useState("");
+  const isSubmitting = Boolean(submittingType);
   const [submissionError, setSubmissionError] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
 
@@ -36,6 +37,9 @@ function Subscribe() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (isSubmitting) return;
+
+    const submitter = event.nativeEvent?.submitter;
+    const nextSubmittedType = submitter?.value === "newsletter" ? "newsletter" : "subscribe";
 
     const name = formData.name.trim();
     const email = formData.email.trim();
@@ -63,10 +67,13 @@ function Subscribe() {
     setSubmissionError("");
     if (Object.keys(nextFieldErrors).length > 0) return;
 
-    setIsSubmitting(true);
+    setSubmittingType(nextSubmittedType);
 
     try {
-      const response = await fetch("/api/subscriptions", {
+      const endpoint = nextSubmittedType === "newsletter"
+        ? "/api/newsletter"
+        : "/api/subscriptions";
+      const response = await fetch(endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -95,13 +102,13 @@ function Subscribe() {
         throw new Error(payload.message || "We could not save your subscription. Please try again.");
       }
 
-      setSubmitted(true);
+      setSubmittedType(nextSubmittedType);
       setFormData({ name: "", email: "", interest: "" });
       setFieldErrors({});
     } catch (error) {
       setSubmissionError(error.message || "We could not save your subscription. Please try again.");
     } finally {
-      setIsSubmitting(false);
+      setSubmittingType("");
     }
   };
 
@@ -121,9 +128,9 @@ function Subscribe() {
               ROOTED COMMUNITY
             </p>
 
-            <h1 className="subscribe-title">
+            {/* <h1 className="subscribe-title">
               STAY ROOTED
-            </h1>
+            </h1> */}
 
             <div className="subscribe-logo">
               <img
@@ -143,9 +150,9 @@ function Subscribe() {
 
             <div className="subscribe-introduction">
 
-              <span className="subscribe-label">
+              <h1 className="subscribe-label">
                 JOIN THE JOURNEY
-              </span>
+              </h1>
 
               <p>
                 Follow the sounds, stories and people behind
@@ -160,6 +167,19 @@ function Subscribe() {
                 future.
               </p>
 
+              {!submittedType && (
+                <button
+                  type="submit"
+                  form="rooted-subscribe-form"
+                  name="submissionType"
+                  value="subscribe"
+                  className="subscribe-community-button"
+                  disabled={isSubmitting}
+                >
+                  {submittingType === "subscribe" ? "Saving your subscription..." : "Subscribe"}
+                </button>
+              )}
+
             </div>
 
 
@@ -169,8 +189,9 @@ function Subscribe() {
 
             <div className="subscribe-form-wrapper">
 
-              {!submitted ? (
+              {!submittedType ? (
                 <form
+                  id="rooted-subscribe-form"
                   className="subscribe-form"
                   onSubmit={handleSubmit}
                   noValidate
@@ -279,10 +300,12 @@ function Subscribe() {
 
                   <button
                     type="submit"
+                    name="submissionType"
+                    value="newsletter"
                     className="subscribe-button"
                     disabled={isSubmitting}
                   >
-                    {isSubmitting ? "Subscribing to Newsletter..." : "Subscribe Newsletter"}
+                    {submittingType === "newsletter" ? "Joining the newsletter..." : "Subscribe Newsletter"}
                     <span>→</span>
                   </button>
 
@@ -316,26 +339,28 @@ function Subscribe() {
                   </div>
 
                   <span className="success-label">
-                    WELCOME TO ROOTED
+                    {submittedType === "newsletter" ? "ROOTED NEWSLETTER" : "WELCOME TO ROOTED"}
                   </span>
 
                   <h2>
-                    YOU ARE NOW
-                    <br />
-                    PART OF THE JOURNEY.
+                    {submittedType === "newsletter" ? (
+                      <>YOU ARE ON THE NEWSLETTER LIST.</>
+                    ) : (
+                      <>YOU ARE NOW<br />PART OF THE JOURNEY.</>
+                    )}
                   </h2>
 
                   <p>
-                    Thank you for joining us. We'll keep you
-                    connected to the sounds, stories and
-                    traditions we're documenting.
+                    {submittedType === "newsletter"
+                      ? "Thank you for subscribing to ROOTED newsletter updates."
+                      : "Thank you for joining the ROOTED community. We'll keep you connected to the sounds, stories and traditions we're documenting."}
                   </p>
 
                   <button
                     type="button"
                     className="subscribe-again"
                     onClick={() => {
-                      setSubmitted(false);
+                      setSubmittedType("");
                       setSubmissionError("");
                     }}
                   >
@@ -354,7 +379,7 @@ function Subscribe() {
               BOTTOM STATEMENT
           ========================================= */}
 
-          <div className="subscribe-bottom">
+          {/* <div className="subscribe-bottom">
 
             <span></span>
 
@@ -366,7 +391,7 @@ function Subscribe() {
 
             <span></span>
 
-          </div>
+          </div> */}
 
         </div>
       </main>
